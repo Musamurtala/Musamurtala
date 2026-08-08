@@ -3,20 +3,451 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Musa Optical Center | Quality Eye Care</title>
+  <meta name="description" content="Musa Optical Center provides professional eye care, refraction, prescription glasses, quality lenses and optical services.">
+  
+  <style>
+    /* CSS STYLES */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --secondary: #0f172a;
+      --accent: #38bdf8;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --white: #ffffff;
+    }
 
-  <meta name="description"
-    content="Musa Optical Center provides professional eye care, refraction, prescription glasses, quality lenses and optical services.">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
 
-  <link rel="stylesheet" href="style.css">
+    body {
+      background-color: var(--light);
+      color: var(--secondary);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    .header {
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+    }
+
+    .logo h1 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      color: var(--gray);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--secondary);
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 5%;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .badge {
+      background: #bae6fd;
+      color: var(--primary-dark);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .outline-btn {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .outline-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .location {
+      font-size: 0.9rem;
+      color: var(--gray);
+      font-weight: 500;
+    }
+
+    /* EYE CARD */
+    .eye-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+    }
+
+    .eye-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #e0f2fe;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid var(--primary);
+    }
+
+    .pupil {
+      width: 40px;
+      height: 40px;
+      background: var(--secondary);
+      border-radius: 50%;
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--secondary);
+    }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 2rem 5%;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .stats div strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .stats div span {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* SECTIONS COMMON */
+    .section {
+      padding: 4rem 5%;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-title span {
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin: 5px 0 10px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+    }
+
+    /* GRIDS */
+    .service-grid, .lens-grid, .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card, .lens-card, .contact-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .service-card:hover, .lens-card:hover, .contact-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .lens-number {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* WHY US */
+    .why-us {
+      padding: 4rem 5%;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .why-image {
+      flex: 1;
+      min-width: 280px;
+      text-align: center;
+      font-size: 8rem;
+    }
+
+    .why-content {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .why-content span {
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    .why-content h2 {
+      font-size: 2rem;
+      margin: 10px 0 15px;
+    }
+
+    .why-content p {
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .check {
+      margin-bottom: 10px;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* ABOUT & APPOINTMENT */
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+
+    .appointment {
+      background: var(--primary);
+      color: var(--white);
+      padding: 3rem 5%;
+      border-radius: 20px;
+      margin: 2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .white-btn {
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .white-btn:hover {
+      background: var(--light);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--secondary);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem 5%;
+    }
+
+    footer p {
+      color: var(--gray);
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* FLOATING WHATSAPP */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      font-size: 1.8rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 999;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1001;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-box {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      background: none;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+      }
+      .menu-btn {
+        display: block;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <!-- HEADER -->
 <header class="header">
-
   <div class="logo">
     <div class="logo-icon">👓</div>
     <div>
@@ -34,22 +465,16 @@
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-
 </header>
-
 
 <!-- HERO -->
 <section id="home" class="hero">
-
   <div class="hero-content">
-
     <div class="badge">PROFESSIONAL OPTICAL CARE</div>
-
     <h2>
       Clear Vision.<br>
       <span>Better Life.</span>
     </h2>
-
     <p>
       Professional eye care, quality lenses and prescription
       eyewear designed for your vision and comfort.
@@ -68,12 +493,9 @@
     <div class="location">
       📍 Mai Shinkafa Plaza, Wunti Road
     </div>
-
   </div>
 
-
   <div class="eye-card">
-
     <div class="eye-circle">
       <div class="pupil"></div>
     </div>
@@ -82,41 +504,31 @@
       <strong>👁️ Your Vision Matters</strong>
       <small>Professional optical care</small>
     </div>
-
   </div>
-
 </section>
-
 
 <!-- STATS -->
 <section class="stats">
-
   <div>
     <strong>01</strong>
     <span>Professional Care</span>
   </div>
-
   <div>
     <strong>02</strong>
     <span>Quality Lenses</span>
   </div>
-
   <div>
     <strong>03</strong>
     <span>Modern Eyewear</span>
   </div>
-
   <div>
     <strong>04</strong>
     <span>Customer Focused</span>
   </div>
-
 </section>
-
 
 <!-- SERVICES -->
 <section id="services" class="section">
-
   <div class="section-title">
     <span>WHAT WE DO</span>
     <h2>Our Optical Services</h2>
@@ -126,16 +538,7 @@
     </p>
   </div>
 
-
   <div class="service-grid">
-
-    <div class="service-card">
-      <div class="service-icon">
-
-    <div class="service-card">
-      <div class="service-icon">
-
-
     <div class="service-card">
       <div class="service-icon">👓</div>
       <h3>Prescription Glasses</h3>
@@ -144,7 +547,6 @@
         according to your visual needs.
       </p>
     </div>
-
 
     <div class="service-card">
       <div class="service-icon">✨</div>
@@ -155,7 +557,6 @@
       </p>
     </div>
 
-
     <div class="service-card">
       <div class="service-icon">🕶️</div>
       <h3>Eyewear</h3>
@@ -165,7 +566,6 @@
       </p>
     </div>
 
-
     <div class="service-card">
       <div class="service-icon">🔧</div>
       <h3>Frame Adjustment & Repair</h3>
@@ -174,15 +574,11 @@
         comfort and fit of your eyewear.
       </p>
     </div>
-
   </div>
-
 </section>
 
-
 <!-- LENSES -->
-<section id="lenses" class="lens-section">
-
+<section id="lenses" class="section">
   <div class="section-title">
     <span>OUR LENSES</span>
     <h2>Find The Right Lens For You</h2>
@@ -192,9 +588,7 @@
     </p>
   </div>
 
-
   <div class="lens-grid">
-
     <div class="lens-card">
       <div class="lens-number">01</div>
       <h3>Single Vision</h3>
@@ -203,7 +597,6 @@
         such as distance or near vision.
       </p>
     </div>
-
 
     <div class="lens-card">
       <div class="lens-number">02</div>
@@ -214,7 +607,6 @@
       </p>
     </div>
 
-
     <div class="lens-card">
       <div class="lens-number">03</div>
       <h3>Progressive Lenses</h3>
@@ -223,7 +615,6 @@
         between distance, intermediate and near.
       </p>
     </div>
-
 
     <div class="lens-card">
       <div class="lens-number">04</div>
@@ -234,7 +625,6 @@
       </p>
     </div>
 
-
     <div class="lens-card">
       <div class="lens-number">05</div>
       <h3>Blue-Cut Lenses</h3>
@@ -244,7 +634,6 @@
       </p>
     </div>
 
-
     <div class="lens-card">
       <div class="lens-number">06</div>
       <h3>Sun & UV Protection</h3>
@@ -253,66 +642,41 @@
         comfort and UV protection.
       </p>
     </div>
-
   </div>
-
 </section>
-
 
 <!-- WHY US -->
 <section class="why-us">
-
   <div class="why-image">
     <div class="glasses-art">👓</div>
   </div>
 
-
   <div class="why-content">
-
     <span>WHY CHOOSE US</span>
-
     <h2>
       Your Vision Deserves
       Professional Care.
     </h2>
-
     <p>
       At Musa Optical Center, we believe that good vision
       is an important part of everyday life.
     </p>
 
-    <div class="check">
-      ✓ Professional optical service
-    </div>
+    <div class="check">✓ Professional optical service</div>
+    <div class="check">✓ Quality prescription lenses</div>
+    <div class="check">✓ Proper frame and lens fitting</div>
+    <div class="check">✓ Modern and comfortable eyewear</div>
+    <div class="check">✓ Friendly customer service</div>
 
-    <div class="check">
-      ✓ Quality prescription lenses
-    </div>
-
-    <div class="check">
-      ✓ Proper frame and lens fitting
-    </div>
-
-    <div class="check">
-      ✓ Modern and comfortable eyewear
-    </div>
-
-    <div class="check">
-      ✓ Friendly customer service
-    </div>
-
+    <br>
     <button class="primary-btn" onclick="openWhatsApp()">
       Talk To Us
     </button>
-
   </div>
-
 </section>
 
-
 <!-- ABOUT -->
-<section id="about" class="about section">
-
+<section id="about" class="section">
   <div class="section-title">
     <span>ABOUT US</span>
     <h2>Musa Optical Center</h2>
@@ -327,131 +691,137 @@
     clear, comfortable and functional vision with eyewear
     that suits their needs and lifestyle.
   </p>
-
 </section>
-
 
 <!-- APPOINTMENT -->
 <section class="appointment">
-
   <div>
     <span>NEED OPTICAL SERVICE?</span>
-
     <h2>
       Let's Take Care Of
       Your Vision.
     </h2>
-
     <p>
       Contact Musa Optical Center today to make an
       appointment or ask about our optical services.
     </p>
   </div>
 
-
   <button class="white-btn" onclick="openWhatsApp()">
     💬 Book Through WhatsApp
   </button>
-
 </section>
 
-
 <!-- CONTACT -->
-<section id="contact" class="contact section">
-
+<section id="contact" class="section">
   <div class="section-title">
     <span>GET IN TOUCH</span>
     <h2>Contact Musa Optical Center</h2>
   </div>
 
-
   <div class="contact-grid">
-
     <div class="contact-card">
-      <div>📍</div>
+      <div style="font-size: 2rem;">📍</div>
       <h3>Our Location</h3>
       <p>Mai Shinkafa Plaza</p>
       <p>Wunti Road</p>
     </div>
 
-
     <div class="contact-card">
-      <div>📱</div>
+      <div style="font-size: 2rem;">📱</div>
       <h3>WhatsApp / Phone</h3>
       <p>07063878581</p>
-
-      <button onclick="openWhatsApp()">
+      <br>
+      <button class="primary-btn" onclick="openWhatsApp()">
         Message Us
       </button>
     </div>
 
-
     <div class="contact-card">
-      <div>🕒</div>
+      <div style="font-size: 2rem;">🕒</div>
       <h3>Visit Us</h3>
       <p>For optical services and enquiries</p>
       <p>Contact us before visiting</p>
     </div>
-
   </div>
-
 </section>
-
 
 <!-- FOOTER -->
 <footer>
-
   <div class="footer-logo">
     👓 MUSA OPTICAL CENTER
   </div>
-
-  <p>
-    Professional Optical Care • Quality Vision • Better Life
-  </p>
-
-  <p>
-    © 2026 Musa Optical Center. All Rights Reserved.
-  </p>
-
+  <p>Professional Optical Care • Quality Vision • Better Life</p>
+  <p>© 2026 Musa Optical Center. All Rights Reserved.</p>
 </footer>
 
-
 <!-- FLOATING WHATSAPP -->
-<button class="whatsapp" onclick="openWhatsApp()">
-  💬
-</button>
-
+<button class="whatsapp" onclick="openWhatsApp()">💬</button>
 
 <!-- APPOINTMENT MODAL -->
 <div id="appointmentModal" class="modal">
-
   <div class="modal-box">
-
     <button class="close" onclick="closeAppointment()">×</button>
-
     <h2>Book An Appointment</h2>
-
-    <p>
-      Fill in your details and we will contact you on WhatsApp.
-    </p>
-
+    <p>Fill in your details and we will contact you on WhatsApp.</p>
     <input id="name" type="text" placeholder="Your Name">
-
-    <input id="service" type="text"
-      placeholder="Service needed">
-
+    <input id="service" type="text" placeholder="Service needed">
     <input id="date" type="date">
-
-    <button class="primary-btn" onclick="sendAppointment()">
+    <button class="primary-btn" style="width: 100%; margin-top: 10px;" onclick="sendAppointment()">
       Send Appointment
     </button>
-
   </div>
-
 </div>
 
+<script>
+  /* JAVASCRIPT FUNCTIONS */
+  function openWhatsApp() {
+    window.open("https://wa.me/2347063878581?text=Hello%20Musa%20Optical%20Center,%20I%20would%20like%20to%20make%20an%20enquiry.", "_blank");
+  }
 
-<script src="script.js"></script>
+  function bookAppointment() {
+    document.getElementById("appointmentModal").style.display = "flex";
+  }
+
+  function closeAppointment() {
+    document.getElementById("appointmentModal").style.display = "none";
+  }
+
+  function sendAppointment() {
+    var name = document.getElementById("name").value;
+    var service = document.getElementById("service").value;
+    var date = document.getElementById("date").value;
+    
+    if(!name || !service) {
+      alert("Please fill in your name and service needed.");
+      return;
+    }
+
+    var message = "Hello Musa Optical Center, I would like to book an appointment.%0A%0A" +
+                  "*Name:* " + encodeURIComponent(name) + "%0A" +
+                  "*Service:* " + encodeURIComponent(service) + "%0A" +
+                  "*Preferred Date:* " + encodeURIComponent(date);
+                  
+    window.open("https://wa.me/2347063878581?text=" + message, "_blank");
+    closeAppointment();
+  }
+
+  function toggleMenu() {
+    var nav = document.getElementById("nav");
+    if (nav.style.display === "flex") {
+      nav.style.display = "none";
+    } else {
+      nav.style.display = "flex";
+      nav.style.flexDirection = "column";
+      nav.style.position = "absolute";
+      nav.style.top = "60px";
+      nav.style.right = "5%";
+      nav.style.background = "#ffffff";
+      nav.style.padding = "1rem";
+      nav.style.boxShadow = "0 4px 10px rgba(0,0,0,0.1)";
+    }
+  }
+</script>
 
 </body>
 </html>
